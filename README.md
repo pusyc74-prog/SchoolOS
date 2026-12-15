@@ -4,6 +4,8 @@ Dashboards, parent alerts and board-format report cards for schools, built as an
 app on **Frappe Education + Frappe HR + ERPNext (v16)**. Frappe's own code is never edited:
 everything lives in this app, so Frappe upgrades stay safe.
 
+> **New to this project? Start with [docs/PRD.md](docs/PRD.md)**: product requirements, decisions, status and next steps.
+
 > Code name "SchoolOS" is a placeholder. Rebrand by changing the app title in `hooks.py`
 > and the school name/logo/colour in **SchoolOS Settings** (per school, no code needed).
 
