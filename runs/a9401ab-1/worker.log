@@ -1,0 +1,6 @@
+11:03:39 Worker bcab5618f4674d7c85a7ab7711c7d72c: started with PID 6971, version 2.6.1
+11:03:39 Worker bcab5618f4674d7c85a7ab7711c7d72c: subscribing to channel rq:pubsub:bcab5618f4674d7c85a7ab7711c7d72c
+11:03:39 *** Listening on home-runner-frappe-bench:short, home-runner-frappe-bench:default, home-runner-frappe-bench:long...
+11:03:39 Worker bcab5618f4674d7c85a7ab7711c7d72c: cleaning registries for queue: home-runner-frappe-bench:short
+11:03:39 Worker bcab5618f4674d7c85a7ab7711c7d72c: cleaning registries for queue: home-runner-frappe-bench:default
+11:03:39 Worker bcab5618f4674d7c85a7ab7711c7d72c: cleaning registries for queue: home-runner-frappe-bench:long

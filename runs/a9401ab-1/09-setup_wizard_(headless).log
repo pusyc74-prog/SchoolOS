@@ -1,0 +1,138 @@
+Traceback (most recent call last):
+  File "apps/frappe/frappe/model/document.py", line 2878, in db_insert
+    name = frappe.db.sql(
+    	"""INSERT INTO `tab{doctype}` ({columns})
+    ...<7 lines>...
+    	list(d.values()),
+    )
+  File "apps/frappe/frappe/database/database.py", line 291, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "apps/frappe/frappe/database/database.py", line 393, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "env/lib/python3.14/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "env/lib/python3.14/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+    ~~~~~~~~^^^
+  File "env/lib/python3.14/site-packages/MySQLdb/connections.py", line 280, in query
+    _mysql.connection.query(self, query)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+MySQLdb.IntegrityError: (1062, "Duplicate entry 'admin@example.com' for key 'email'")
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "apps/frappe/frappe/desk/page/setup_wizard/setup_wizard.py", line 247, in _process_setup_stages
+    task.get("fn")(task.get("args"))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "apps/frappe/frappe/desk/page/setup_wizard/setup_wizard.py", line 316, in update_global_settings
+    create_or_update_user(args)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "apps/frappe/frappe/desk/page/setup_wizard/setup_wizard.py", line 495, in create_or_update_user
+    user.insert()
+    ~~~~~~~~~~~^^
+  File "apps/frappe/frappe/model/document.py", line 736, in insert
+    self.db_insert(ignore_if_duplicate=ignore_if_duplicate)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "apps/frappe/frappe/core/doctype/user/user.py", line 900, in db_insert
+    super().db_insert(ignore_if_duplicate=ignore_if_duplicate)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "apps/frappe/frappe/model/document.py", line 2921, in db_insert
+    self.show_unique_validation_message(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "apps/frappe/frappe/model/document.py", line 2997, in show_unique_validation_message
+    raise frappe.UniqueValidationError(self.doctype, self.name, e)
+frappe.exceptions.UniqueValidationError: ('User', 'admin@example.com', IntegrityError(1062, "Duplicate entry 'admin@example.com' for key 'email'"))
+
+Traceback (most recent call last):
+  File "/home/runner/frappe-bench/apps/frappe/frappe/model/document.py", line 2878, in db_insert
+    name = frappe.db.sql(
+    	"""INSERT INTO `tab{doctype}` ({columns})
+    ...<7 lines>...
+    	list(d.values()),
+    )
+  File "/home/runner/frappe-bench/apps/frappe/frappe/database/database.py", line 291, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/frappe-bench/apps/frappe/frappe/database/database.py", line 393, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "/home/runner/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+    ~~~~~~~~^^^
+  File "/home/runner/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/connections.py", line 280, in query
+    _mysql.connection.query(self, query)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+MySQLdb.IntegrityError: (1062, "Duplicate entry 'admin@example.com' for key 'email'")
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/frappe-bench/apps/frappe/frappe/commands/utils.py", line 310, in execute
+    ret = frappe.get_attr(method)(*fn_args, **fn_kwargs)
+  File "/home/runner/frappe-bench/apps/schoolos/schoolos/setup_site.py", line 30, in complete
+    setup_complete({
+    ~~~~~~~~~~~~~~^^
+        "language": language,
+        ^^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+        "enable_telemetry": 0,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    })
+    ^^
+  File "/home/runner/frappe-bench/apps/frappe/frappe/utils/typing_validations.py", line 42, in wrapper
+    return func(*args, **kwargs)
+  File "/home/runner/frappe-bench/apps/frappe/frappe/desk/page/setup_wizard/setup_wizard.py", line 90, in setup_complete
+    return process_setup_stages(stages, kwargs)
+  File "/home/runner/frappe-bench/apps/frappe/frappe/desk/page/setup_wizard/setup_wizard.py", line 219, in process_setup_stages
+    return _process_setup_stages(stages, user_input, is_background_task, deferred_jobs)
+  File "/home/runner/frappe-bench/apps/frappe/frappe/desk/page/setup_wizard/setup_wizard.py", line 247, in _process_setup_stages
+    task.get("fn")(task.get("args"))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/runner/frappe-bench/apps/frappe/frappe/desk/page/setup_wizard/setup_wizard.py", line 316, in update_global_settings
+    create_or_update_user(args)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/runner/frappe-bench/apps/frappe/frappe/desk/page/setup_wizard/setup_wizard.py", line 495, in create_or_update_user
+    user.insert()
+    ~~~~~~~~~~~^^
+  File "/home/runner/frappe-bench/apps/frappe/frappe/model/document.py", line 736, in insert
+    self.db_insert(ignore_if_duplicate=ignore_if_duplicate)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/frappe-bench/apps/frappe/frappe/core/doctype/user/user.py", line 900, in db_insert
+    super().db_insert(ignore_if_duplicate=ignore_if_duplicate)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/frappe-bench/apps/frappe/frappe/model/document.py", line 2921, in db_insert
+    self.show_unique_validation_message(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/runner/frappe-bench/apps/frappe/frappe/model/document.py", line 2997, in show_unique_validation_message
+    raise frappe.UniqueValidationError(self.doctype, self.name, e)
+frappe.exceptions.UniqueValidationError: ('User', 'admin@example.com', IntegrityError(1062, "Duplicate entry 'admin@example.com' for key 'email'"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/frappe-bench/apps/frappe/frappe/utils/bench_helper.py", line 48, in invoke
+    return super().invoke(ctx)
+           ~~~~~~~~~~~~~~^^^^^
+  File "/home/runner/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/runner/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 1353, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 907, in invoke
+    return callback(*args, **kwargs)
+  File "/home/runner/frappe-bench/env/lib/python3.14/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/home/runner/frappe-bench/apps/frappe/frappe/commands/__init__.py", line 28, in _func
+    ret = f(ctx.obj, *args, **kwargs)
+  File "/home/runner/frappe-bench/apps/frappe/frappe/commands/utils.py", line 314, in execute
+    ret = eval(code, globals(), locals())  # nosemgrep
+  File "<bench execute>", line 1, in <module>
+NameError: name 'schoolos' is not defined
+
+name 'schoolos' is not defined

@@ -1,21 +1,14 @@
-commit 8ae7e10 · run 40297464624 · 2026-10-26T09:19:10Z
+commit a9401ab · run 49524344883 · 2026-12-15T11:05:25Z
 
 | | step | time |
 |---|---|---|
-| PASS | bench init | 40s |
-| PASS | get apps | 122s |
-| PASS | new site | 24s |
+| PASS | bench init | 39s |
+| PASS | get apps | 166s |
+| PASS | new site | 27s |
 | PASS | start redis + web | 1s |
-| PASS | install erpnext | 52s |
-| PASS | install hrms | 35s |
+| PASS | install erpnext | 50s |
+| PASS | install hrms | 32s |
 | PASS | install education | 10s |
 | PASS | install schoolos | 5s |
-| PASS | setup wizard (headless) | 18s |
-| PASS | demo school | 58s |
-| PASS | migrate (twice, must be repeatable) | 13s |
-| PASS | build assets | 53s |
-| PASS | integration tests | 17s |
-| PASS | wait for web server | 1s |
-| PASS | HTTP smoke test (every role) | 4s |
-| PASS | go-live health check (informational) | 1s |
-| PASS | backup + restore drill | 47s |
+| FAIL | setup wizard (headless) | 4s |
+Stopping: setup wizard (headless) is required for the rest.

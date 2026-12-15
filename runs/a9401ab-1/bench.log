@@ -1,0 +1,58 @@
+2026-12-15 10:59:52,004 DEBUG cd frappe-bench && uv venv env --seed --python /opt/hostedtoolcache/Python/3.14.10/x64/bin/python
+2026-12-15 10:59:52,425 LOG Getting frappe
+2026-12-15 10:59:52,425 DEBUG cd frappe-bench/apps && git clone https://github.com/frappe/frappe.git --branch version-16 --depth 1 --origin upstream
+2026-12-15 10:59:53,759 LOG Installing frappe
+2026-12-15 10:59:53,761 DEBUG cd /home/runner/frappe-bench && uv pip install --quiet -e /home/runner/frappe-bench/apps/frappe  --python /home/runner/frappe-bench/env/bin/python
+2026-12-15 11:00:03,059 DEBUG cd /home/runner/frappe-bench/apps/frappe && yarn install --check-files
+2026-12-15 11:00:23,107 LOG setting up backups
+2026-12-15 11:00:23,131 LOG backups were set up
+2026-12-15 11:00:23,131 INFO Bench frappe-bench initialized
+2026-12-15 11:00:23,389 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench set-config -g db_host 127.0.0.1
+2026-12-15 11:00:25,373 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench set-config -g root_password root
+2026-12-15 11:00:25,857 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench get-app --branch version-16 erpnext
+2026-12-15 11:00:25,950 LOG Getting erpnext
+2026-12-15 11:00:25,951 DEBUG cd ./apps && git clone https://github.com/frappe/erpnext.git --branch version-16 --depth 1 --origin upstream
+2026-12-15 11:00:27,433 LOG Installing erpnext
+2026-12-15 11:00:27,433 DEBUG cd /home/runner/frappe-bench && uv pip install --quiet -e /home/runner/frappe-bench/apps/erpnext  --python /home/runner/frappe-bench/env/bin/python
+2026-12-15 11:00:28,915 DEBUG cd /home/runner/frappe-bench/apps/erpnext && yarn install --check-files
+2026-12-15 11:01:03,975 DEBUG bench build --app erpnext
+2026-12-15 11:01:04,102 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench build --app erpnext
+2026-12-15 11:01:48,934 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench get-app --branch version-16 hrms
+2026-12-15 11:01:49,028 LOG Getting hrms
+2026-12-15 11:01:49,028 DEBUG cd ./apps && git clone https://github.com/frappe/hrms.git --branch version-16 --depth 1 --origin upstream
+2026-12-15 11:01:49,643 LOG Installing hrms
+2026-12-15 11:01:49,643 DEBUG cd /home/runner/frappe-bench && uv pip install --quiet -e /home/runner/frappe-bench/apps/hrms  --python /home/runner/frappe-bench/env/bin/python
+2026-12-15 11:01:50,009 DEBUG cd /home/runner/frappe-bench/apps/hrms && yarn install --check-files
+2026-12-15 11:02:24,268 DEBUG bench build --app hrms
+2026-12-15 11:02:24,396 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench build --app hrms
+2026-12-15 11:02:49,066 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench get-app --branch version-16 education
+2026-12-15 11:02:49,356 LOG Getting education
+2026-12-15 11:02:49,356 DEBUG cd ./apps && git clone https://github.com/frappe/education.git --branch version-16 --depth 1 --origin upstream
+2026-12-15 11:02:49,703 LOG Installing education
+2026-12-15 11:02:49,703 DEBUG cd /home/runner/frappe-bench && uv pip install --quiet -e /home/runner/frappe-bench/apps/education  --python /home/runner/frappe-bench/env/bin/python
+2026-12-15 11:02:50,068 DEBUG cd /home/runner/frappe-bench/apps/education && yarn install --check-files
+2026-12-15 11:02:59,676 DEBUG bench build --app education
+2026-12-15 11:02:59,805 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench build --app education
+2026-12-15 11:03:08,167 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench get-app /home/runner/work/SchoolOS/SchoolOS
+2026-12-15 11:03:08,178 LOG Getting SchoolOS
+2026-12-15 11:03:08,179 DEBUG cd ./apps && git clone /home/runner/work/SchoolOS/SchoolOS --branch main --depth 1 --origin upstream
+2026-12-15 11:03:08,236 LOG Installing schoolos
+2026-12-15 11:03:08,236 DEBUG cd /home/runner/frappe-bench && uv pip install --quiet -e /home/runner/frappe-bench/apps/schoolos  --python /home/runner/frappe-bench/env/bin/python
+2026-12-15 11:03:08,608 DEBUG bench build --app schoolos
+2026-12-15 11:03:08,735 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench build --app schoolos
+2026-12-15 11:03:10,791 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench setup requirements --dev --python
+2026-12-15 11:03:10,812 DEBUG cd /home/runner/frappe-bench && uv pip install --quiet coverage~=7.10.0 Faker~=18.10.1 pyngrok~=7.5.0 unittest-xml-reporting~=3.2.0 watchdog~=6.0.0 hypothesis~=6.77.0 responses==0.23.1 freezegun~=1.5.5 spdx-tools~=0.8.5  --python /home/runner/frappe-bench/env/bin/python
+2026-12-15 11:03:11,375 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench new-site test_site --db-root-password root --admin-password admin --mariadb-user-host-login-scope=%
+2026-12-15 11:03:37,292 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench --site test_site set-config allow_tests true
+2026-12-15 11:03:37,809 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench --site test_site set-config host_name http://test_site:8000
+2026-12-15 11:03:38,338 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench use test_site
+2026-12-15 11:03:38,832 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench start
+2026-12-15 11:03:39,251 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench socketio
+2026-12-15 11:03:39,252 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench serve --port 8000
+2026-12-15 11:03:39,260 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench schedule
+2026-12-15 11:03:39,260 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench worker
+2026-12-15 11:03:39,850 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench --site test_site install-app erpnext
+2026-12-15 11:04:29,815 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench --site test_site install-app hrms
+2026-12-15 11:05:01,321 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench --site test_site install-app education
+2026-12-15 11:05:11,634 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench --site test_site install-app schoolos
+2026-12-15 11:05:17,121 INFO /opt/hostedtoolcache/Python/3.14.10/x64/bin/bench --site test_site execute schoolos.setup_site.complete --kwargs {'school': 'Demo Public School', 'abbr': 'DPS', 'email': 'admin@example.com', 'password': 'admin'}

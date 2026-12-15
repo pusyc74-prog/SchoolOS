@@ -1,0 +1,825 @@
+Getting erpnext
+$ git clone https://github.com/frappe/erpnext.git --branch version-16 --depth 1 --origin upstream
+Cloning into 'erpnext'...
+Ignoring dependencies of erpnext. To install dependencies use --resolve-deps
+Installing erpnext
+$ uv pip install --quiet -e /home/runner/frappe-bench/apps/erpnext  --python /home/runner/frappe-bench/env/bin/python
+$ yarn install --check-files
+yarn install v1.22.22
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+[3/4] Linking dependencies...
+[4/4] Building fresh packages...
+$ cd banking && yarn install && cd ../islands && yarn install
+yarn install v1.22.22
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+[3/4] Linking dependencies...
+warning Workspaces can only be enabled in private projects.
+warning Workspaces can only be enabled in private projects.
+warning Workspaces can only be enabled in private projects.
+warning Workspaces can only be enabled in private projects.
+warning Workspaces can only be enabled in private projects.
+warning Workspaces can only be enabled in private projects.
+warning Workspaces can only be enabled in private projects.
+warning Workspaces can only be enabled in private projects.
+warning Workspaces can only be enabled in private projects.
+warning Workspaces can only be enabled in private projects.
+[4/4] Building fresh packages...
+Done in 17.25s.
+yarn install v1.22.22
+[1/4] Resolving packages...
+warning @framework/ui > @vue-flow/core@1.48.2: This package moved to a new home. Please use @xyflow/vue from now on https://vueflow.dev/learn/troubleshooting/migrate-to-v2
+[2/4] Fetching packages...
+[3/4] Linking dependencies...
+[4/4] Building fresh packages...
+success Saved lockfile.
+$ patch-package --patch-dir node_modules/@framework/ui/patches
+patch-package 8.0.1
+Applying patches...
+reka-ui@2.10.1 ✔
+Done in 15.83s.
+Done in 34.91s.
+$ bench build --app erpnext
+Linking /home/runner/frappe-bench/apps/frappe/frappe/public to ./assets/frappe  Linking /home/runner/frappe-bench/apps/frappe/node_modules to ./assets/frappe/node_modules                                                                                Linking /home/runner/frappe-bench/apps/erpnext/erpnext/public to ./assets/erpnext                                                                                Linking /home/runner/frappe-bench/apps/erpnext/node_modules to ./assets/erpnext/node_modules                                                                                ✔ Application Assets Linked                                            
+
+
+yarn run v1.22.22
+$ node esbuild --production --apps erpnext --run-build-command
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+File                                                        Size
+
+erpnext/dist/js/
+├─ bank-reconciliation-tool.bundle.6V4XMFMK.js              19.17 Kb
+├─ erpnext.bundle.P4YQCPHO.js                               282.01 Kb
+├─ item-dashboard.bundle.4NT5THAJ.js                        10.19 Kb
+├─ point-of-sale.bundle.3CCUMTOP.js                         108.22 Kb
+└─ bom_creator.bundle.US7KPY3S.js                           735.29 Kb
+
+erpnext/dist/css/
+├─ erpnext-web.bundle.OHMWLNX7.css                          2.86 Kb
+├─ erpnext.bundle.7VMGQFS7.css                              54.43 Kb
+└─ erpnext_email.bundle.AASK6E3J.css                        0.56 Kb
+
+erpnext/dist/css-rtl/
+├─ erpnext-web.bundle.X6AYFR2Q.css                          2.87 Kb
+├─ erpnext.bundle.4MF7YI7Y.css                              54.43 Kb
+└─ erpnext_email.bundle.MRIP2IBG.css                        0.56 Kb
+
+ DONE  Total Build Time: 912.141ms
+
+ WARN  Cannot connect to redis_cache to update assets_json
+ WARN  Cannot connect to redis_cache to update assets_json
+ WARN  Cannot connect to redis_cache to update assets_json
+
+Running build command for erpnext
+$ cd banking && yarn build && cd ../islands && yarn build
+$ vite build --base=/assets/erpnext/banking/ && yarn copy-html-entry
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:17:22). Use `import.meta.dirname` instead
+  - import "./proxyOptions" without a file extension (vite.config.ts:4:26). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+[36mvite v8.2.4 [32mbuilding client environment for production...[36m[39m
+transforming...
+
+/assets/frappe/css/fonts/inter/InterVariable.woff2 referenced in /assets/frappe/css/fonts/inter/InterVariable.woff2 didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/assets/frappe/css/fonts/inter/InterVariable-Italic.woff2 referenced in /assets/frappe/css/fonts/inter/InterVariable-Italic.woff2 didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 3574 modules transformed.
+rendering chunks...
+computing gzip size...
+../erpnext/public/banking/index.html                                                3.36 kB │ gzip:   1.09 kB
+../erpnext/public/banking/assets/index-DdCjYgZc.css                               248.73 kB │ gzip:  24.72 kB
+../erpnext/public/banking/assets/MissingFiltersBanner-Ba7H6yJT.js                   0.30 kB │ gzip:   0.23 kB
+../erpnext/public/banking/assets/rolldown-runtime-CNOWq4Kh.js                       0.81 kB │ gzip:   0.47 kB
+../erpnext/public/banking/assets/FileUploadBanner-CwIYj0PJ.js                       1.12 kB │ gzip:   0.62 kB
+../erpnext/public/banking/assets/checkbox-z5znSxID.js                               1.58 kB │ gzip:   0.65 kB
+../erpnext/public/banking/assets/CSVImport-CzC_vr4T.js                              1.89 kB │ gzip:   0.94 kB
+../erpnext/public/banking/assets/SelectedTransactionDetails-BR9ZgkY-.js             2.35 kB │ gzip:   0.90 kB
+../erpnext/public/banking/assets/BankTransactionUnreconcileModalBody-CKB_RxKo.js    2.97 kB │ gzip:   1.22 kB
+../erpnext/public/banking/assets/dialog-B4olGlaY.js                                 3.19 kB │ gzip:   1.19 kB
+../erpnext/public/banking/assets/ViewBankStatementImportLog-C9whFqL4.js             3.30 kB │ gzip:   1.39 kB
+../erpnext/public/banking/assets/IncorrectlyClearedEntries-CH6fIULP.js              4.55 kB │ gzip:   1.93 kB
+../erpnext/public/banking/assets/BankReconciliationStatement-DX0mMAFX.js            6.56 kB │ gzip:   2.26 kB
+../erpnext/public/banking/assets/list-view-SjI2PsVO.js                              7.19 kB │ gzip:   2.96 kB
+../erpnext/public/banking/assets/button-DTfFvxOl.js                                 7.40 kB │ gzip:   1.50 kB
+../erpnext/public/banking/assets/BankClearanceSummary-x0Hsf3hX.js                   7.57 kB │ gzip:   2.75 kB
+../erpnext/public/banking/assets/amountFormula-D-2yGbbK.js                          7.97 kB │ gzip:   2.30 kB
+../erpnext/public/banking/assets/BankStatementImporter-BH2KwiNF.js                  8.20 kB │ gzip:   2.85 kB
+../erpnext/public/banking/assets/BankTransactionList-85hWNeqm.js                    8.92 kB │ gzip:   2.88 kB
+../erpnext/public/banking/assets/PDFImport-BfHoZxsi.js                              9.77 kB │ gzip:   3.47 kB
+../erpnext/public/banking/assets/vendor-jotai-DKsV8pvo.js                          10.32 kB │ gzip:   4.34 kB
+../erpnext/public/banking/assets/ActionLogDialogBody-DarCLHuj.js                   12.40 kB │ gzip:   3.42 kB
+../erpnext/public/banking/assets/TransferModalContent-Cv2t8tPf.js                  12.57 kB │ gzip:   3.92 kB
+../erpnext/public/banking/assets/BankEntryModalContent-Dbtw30UG.js                 14.60 kB │ gzip:   4.62 kB
+../erpnext/public/banking/assets/StatementDetails-B4ORlePk.js                      15.17 kB │ gzip:   4.25 kB
+../erpnext/public/banking/assets/vendor-lucide-BkhZWYy4.js                         15.38 kB │ gzip:   5.35 kB
+../erpnext/public/banking/assets/RecordPaymentModalContent-DUPk5WCE.js             25.73 kB │ gzip:   6.95 kB
+../erpnext/public/banking/assets/vendor-fuse-7P7pWjNY.js                           26.73 kB │ gzip:   9.69 kB
+../erpnext/public/banking/assets/typography-CeL8uhVr.js                            62.41 kB │ gzip:  19.67 kB
+../erpnext/public/banking/assets/file-dropzone-Db8_kqeG.js                         71.96 kB │ gzip:  20.60 kB
+../erpnext/public/banking/assets/vendor-tanstack-DrXAIW2E.js                       73.95 kB │ gzip:  19.62 kB
+../erpnext/public/banking/assets/SettingsPanelsContent-Ciwtili-.js                 84.11 kB │ gzip:  24.36 kB
+../erpnext/public/banking/assets/vendor-frappe-oV1h9FyL.js                        134.23 kB │ gzip:  43.90 kB
+../erpnext/public/banking/assets/vendor-radix-KgtpSwmd.js                         148.11 kB │ gzip:  45.09 kB
+../erpnext/public/banking/assets/vendor-react-CXUvGoyQ.js                         178.45 kB │ gzip:  56.33 kB
+../erpnext/public/banking/assets/error-banner-Dam7_QJv.js                         357.77 kB │ gzip: 107.80 kB
+../erpnext/public/banking/assets/index-qiL-71z3.js                                360.39 kB │ gzip: 105.06 kB
+
+[32m✓ built in 782ms[39m
+$ cp ../erpnext/public/banking/index.html ../erpnext/www/banking.html
+$ node build.js --production
+[island] building 3 island(s) for erpnext [mode=production]
+[33mThe `envFile` option is deprecated, please use `envDir: false` instead.[39m
+[island] erpnext.bom_browser: 497.5 kB raw / 158.3 kB gzip JS, 163.8 kB raw / 25.4 kB gzip CSS
+[island] erpnext.project_costing: 1107.8 kB raw / 368.2 kB gzip JS, 163.8 kB raw / 25.4 kB gzip CSS
+[island] erpnext.project_overview: 980.4 kB raw / 333.0 kB gzip JS, 163.8 kB raw / 25.4 kB gzip CSS
+[island] cannot reach redis_cache to invalidate assets_json
+[island] erpnext.bom_browser.island.js → /assets/erpnext/dist/island/erpnext.bom_browser.island.TpJcGtuk.js
+[island] erpnext.bom_browser.island.css → /assets/erpnext/dist/island/erpnext.island.DS5uck1K.css
+[island] erpnext.project_costing.island.js → /assets/erpnext/dist/island/erpnext.project_costing.island.DYQweTGS.js
+[island] erpnext.project_costing.island.css → /assets/erpnext/dist/island/erpnext.island.DS5uck1K.css
+[island] erpnext.project_overview.island.js → /assets/erpnext/dist/island/erpnext.project_overview.island.DJ6Ol3tn.js
+[island] erpnext.project_overview.island.css → /assets/erpnext/dist/island/erpnext.island.DS5uck1K.css
+[33m[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - frappe-ui-lucide-icons (76%)
+  - island-tailwind-entry (20%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+[39m
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+Done in 12.41s.
+[island] installing the island toolchain at /home/runner/frappe-bench/apps/frappe/island-toolchain
+yarn install v1.22.22
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+[3/4] Linking dependencies...
+warning " > autoprefixer@10.5.5" has unmet peer dependency "postcss@^8.1.0".
+[4/4] Building fresh packages...
+Done in 12.76s.
+[island] building 1 island(s) for frappe [mode=production]
+[33mThe `envFile` option is deprecated, please use `envDir: false` instead.[39m
+[island] frappe.chart: 1043.2 kB raw / 348.2 kB gzip JS, 109.0 kB raw / 18.9 kB gzip CSS
+[island] cannot reach redis_cache to invalidate assets_json
+[island] frappe.chart.island.js → /assets/frappe/dist/island/frappe.chart.island.DrRqET40.js
+[island] frappe.chart.island.css → /assets/frappe/dist/island/frappe.island.DBsJOuA3.css
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[33m[33m[PLUGIN_TIMINGS] [0mPlugin hooks ran for 3.0s of this 3.4s build (86%).
+The slowest hooks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - vite:css transform (68%, 2.3s, 18 calls)
+Additional hook time came from hooks under 1s.
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+[39m
+Compiling translations for erpnext
+MO file created at /home/runner/frappe-bench/sites/assets/locale/ro/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/mn/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/fr/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/pl/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/bs/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/bg/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/nb/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/th/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/fi/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/hi/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/uz/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/zh/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/hu/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/af/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/my/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/pt/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/fa/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/ko/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/ta/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/sr/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/sv/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/es/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/cs/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/km/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/de/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/pt_BR/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/id/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/ru/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/nl/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/sl/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/da/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/zh_TW/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/sk/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/uk/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/tr/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/eo/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/vi/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/sr_CS/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/hr/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/ar/LC_MESSAGES/erpnext.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/it/LC_MESSAGES/erpnext.mo
+[island] building 3 island(s) for frappe [mode=production]
+[33mThe `envFile` option is deprecated, please use `envDir: false` instead.[39m
+[island] frappe.page.notifications: 241.0 kB raw / 86.8 kB gzip JS, 177.7 kB raw / 22.5 kB gzip CSS
+[island] frappe.page.profile: 225.4 kB raw / 81.5 kB gzip JS, 177.7 kB raw / 22.5 kB gzip CSS
+[island] frappe.page.search: 157.5 kB raw / 60.0 kB gzip JS, 177.7 kB raw / 22.5 kB gzip CSS
+[island] cannot reach redis_cache to invalidate assets_json
+[island] frappe.page.notifications.island.js → /assets/frappe/dist/page-island/frappe.page.notifications.island.BmxcbhpB.js
+[island] frappe.page.notifications.island.css → /assets/frappe/dist/page-island/frappe.island.CK3X2YGp.css
+[island] frappe.page.profile.island.js → /assets/frappe/dist/page-island/frappe.page.profile.island.B8kzZfB8.js
+[island] frappe.page.profile.island.css → /assets/frappe/dist/page-island/frappe.island.CK3X2YGp.css
+[island] frappe.page.search.island.js → /assets/frappe/dist/page-island/frappe.page.search.island.lJGhO4G5.js
+[island] frappe.page.search.island.css → /assets/frappe/dist/page-island/frappe.island.CK3X2YGp.css
+
+Building Studio Apps...
+Getting hrms
+$ git clone https://github.com/frappe/hrms.git --branch version-16 --depth 1 --origin upstream
+Cloning into 'hrms'...
+Ignoring dependencies of hrms. To install dependencies use --resolve-deps
+Installing hrms
+$ uv pip install --quiet -e /home/runner/frappe-bench/apps/hrms  --python /home/runner/frappe-bench/env/bin/python
+$ yarn install --check-files
+yarn install v1.22.22
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+[3/4] Linking dependencies...
+[4/4] Building fresh packages...
+$ yarn install-pwa-deps && yarn install-roster-deps
+yarn run v1.22.22
+$ cd frontend && yarn install --check-files
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+[3/4] Linking dependencies...
+warning " > @vitejs/plugin-vue@4.4.0" has incorrect peer dependency "vite@^4.0.0".
+warning "frappe-ui > @tiptap/extension-color@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-highlight@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-image@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-link@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-mention@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-placeholder@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-table@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-table-cell@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-table-header@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-table-row@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-text-align@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-text-style@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-typography@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/suggestion@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/vue-3@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/vue-3 > @tiptap/extension-bubble-menu@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/vue-3 > @tiptap/extension-floating-menu@2.1.7" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning " > vite-plugin-pwa@0.20.5" has unmet peer dependency "workbox-build@^7.1.0".
+warning " > vite-plugin-pwa@0.20.5" has unmet peer dependency "workbox-window@^7.1.0".
+[4/4] Building fresh packages...
+Done in 26.06s.
+yarn run v1.22.22
+$ cd roster && yarn install --check-files
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+[3/4] Linking dependencies...
+warning "frappe-ui > @tiptap/extension-color@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-highlight@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-image@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-link@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-mention@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-placeholder@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-table@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-table-cell@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-table-header@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-table-row@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-text-align@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-text-style@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-typography@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/suggestion@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/vue-3@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/vue-3 > @tiptap/extension-bubble-menu@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/vue-3 > @tiptap/extension-floating-menu@2.4.0" has unmet peer dependency "@tiptap/core@^2.0.0".
+[4/4] Building fresh packages...
+Done in 7.13s.
+Done in 34.10s.
+$ bench build --app hrms
+Linking /home/runner/frappe-bench/apps/frappe/frappe/public to ./assets/frappe  Linking /home/runner/frappe-bench/apps/frappe/node_modules to ./assets/frappe/node_modules                                                                                Linking /home/runner/frappe-bench/apps/erpnext/erpnext/public to ./assets/erpnext                                                                                Linking /home/runner/frappe-bench/apps/erpnext/node_modules to ./assets/erpnext/node_modules                                                                                Linking /home/runner/frappe-bench/apps/hrms/hrms/public to ./assets/hrms        Linking /home/runner/frappe-bench/apps/hrms/node_modules to ./assets/hrms/node_modules                                                                                ✔ Application Assets Linked                                            
+
+
+yarn run v1.22.22
+$ node esbuild --production --apps hrms --run-build-command
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+File                                                        Size
+
+hrms/dist/js/
+├─ hrms.bundle.ZJDN4Z2Z.js                                  22.22 Kb
+├─ interview.bundle.5HZVG6UL.js                             1.66 Kb
+└─ performance.bundle.QIWCU4RD.js                           3.70 Kb
+
+hrms/dist/css/
+└─ hrms.bundle.2CNMRRLQ.css                                 5.98 Kb
+
+hrms/dist/css-rtl/
+└─ hrms.bundle.OUBRWWIC.css                                 5.98 Kb
+
+ DONE  Total Build Time: 432.567ms
+
+ WARN  Cannot connect to redis_cache to update assets_json
+ WARN  Cannot connect to redis_cache to update assets_json
+ WARN  Cannot connect to redis_cache to update assets_json
+
+Running build command for hrms
+$ yarn build-pwa && yarn build-roster
+$ cd frontend && yarn build
+$ vite build --base=/assets/hrms/frontend/ && yarn copy-html-entry
+[36mvite v5.4.15 [32mbuilding for production...[36m[39m
+transforming...
+Browserslist: browsers data (caniuse-lite) is 22 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+Inter-DisplayRegular.woff2?v=3.19 referenced in Inter-DisplayRegular.woff2?v=3.19 didn't resolve at build time, it will remain unchanged to be resolved at runtime
+node_modules/@ionic/core/node_modules/@stencil/core/internal/client/index.js (3731:17): A comment
+
+"/*@__PURE__*/"
+
+in "node_modules/@ionic/core/node_modules/@stencil/core/internal/client/index.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/@stencil/core/internal/client/index.js (3367:17): A comment
+
+"/*@__PURE__*/"
+
+in "node_modules/@stencil/core/internal/client/index.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+[32m✓[39m 786 modules transformed.
+rendering chunks...
+computing gzip size...
+[2m../hrms/public/frontend/[22m[32mmanifest.webmanifest                                 [39m[1m[2m  0.74 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[32mindex.html                                           [39m[1m[2m  8.48 kB[22m[1m[22m[2m │ gzip:   1.17 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-Regular-trENmjXB.woff2                  [39m[1m[2m100.79 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-Thin-D3JiHKaG.woff2                     [39m[1m[2m101.16 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplayBlack-WeYNDCAX.woff2             [39m[1m[2m101.92 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplayThin-ChL4oFCg.woff2              [39m[1m[2m102.15 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-ExtraLight-CCj5KODw.woff2               [39m[1m[2m102.87 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-Light-dIA14uc3.woff2                    [39m[1m[2m103.27 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-Black-9EvaAvES.woff2                    [39m[1m[2m103.59 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-ExtraBold-Ce88byQn.woff2                [39m[1m[2m104.99 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-Bold-R0zHozHF.woff2                     [39m[1m[2m105.21 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-Medium-BN7iDkqy.woff2                   [39m[1m[2m105.22 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplayLight-w8lPQKnS.woff2             [39m[1m[2m105.34 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplayExtraBold-BXf2GJrG.woff2         [39m[1m[2m105.36 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplayMedium-DcjtbkcA.woff2            [39m[1m[2m105.38 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-SemiBold-CBUekF9E.woff2                 [39m[1m[2m105.40 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplaySemiBold-BBWLY5vL.woff2          [39m[1m[2m105.56 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplayBold-C-1EDGRh.woff2              [39m[1m[2m105.57 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplayExtraLight-D2Ja0abb.woff2        [39m[1m[2m105.87 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplayItalic-JNEE2o-3.woff2            [39m[1m[2m106.12 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-Italic-ClOttZep.woff2                   [39m[1m[2m106.55 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-ThinItalic-Dty9qLU6.woff2               [39m[1m[2m106.64 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplayBlackItalic-DFEmIFsd.woff2       [39m[1m[2m107.28 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplayThinItalic-Cxxw6hRb.woff2        [39m[1m[2m107.44 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-LightItalic-BcJQrN_r.woff2              [39m[1m[2m108.56 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-BlackItalic-I0v0TUo2.woff2              [39m[1m[2m108.59 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-ExtraLightItalic-BXS8QPqu.woff2         [39m[1m[2m109.00 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplayBoldItalic-CISmTavk.woff2        [39m[1m[2m110.20 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplaySemiBoldItalic-CNvBGF7e.woff2    [39m[1m[2m110.39 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplayMediumItalic-BBCoS5uP.woff2      [39m[1m[2m110.46 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-BoldItalic-D0-5Ex_3.woff2               [39m[1m[2m110.52 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-ExtraBoldItalic-Cgmm6Ie2.woff2          [39m[1m[2m110.52 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplayLightItalic-DBve3eI1.woff2       [39m[1m[2m110.56 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-SemiBoldItalic-J43nRLRr.woff2           [39m[1m[2m110.64 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplayExtraBoldItalic-Czv3KFD8.woff2   [39m[1m[2m110.82 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-MediumItalic-iRTrRc5x.woff2             [39m[1m[2m110.82 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-DisplayExtraLightItalic-DRwiM9T2.woff2  [39m[1m[2m111.11 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter.var-C9xDBOS3.woff2                      [39m[1m[2m264.24 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[32mInter-Italic.var-BGHziHgI.woff2               [39m[1m[2m297.27 kB[22m[1m[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[35mrequestSummaryFields-kIr1wj9C.css             [39m[1m[2m  0.04 kB[22m[1m[22m[2m │ gzip:   0.06 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[35mFileUploaderView-B6XMMpRf.css                 [39m[1m[2m  0.04 kB[22m[1m[22m[2m │ gzip:   0.06 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[35mworkflow-yjIbxtTX.css                         [39m[1m[2m  0.13 kB[22m[1m[22m[2m │ gzip:   0.13 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[35mfrappe-ui-IZoKCQSt.css                        [39m[1m[2m  4.66 kB[22m[1m[22m[2m │ gzip:   1.64 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[35mindex-C-hbl__b.css                            [39m[1m[2m102.95 kB[22m[1m[22m[2m │ gzip:  17.01 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36msettings-DLvssnat.js                          [39m[1m[2m  0.16 kB[22m[1m[22m[2m │ gzip:   0.16 kB[22m[2m │ map:     0.37 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mrealtime-DZSBMkek.js                          [39m[1m[2m  0.26 kB[22m[1m[22m[2m │ gzip:   0.23 kB[22m[2m │ map:     0.96 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36museCurrencyConversion-BoK4p72L.js             [39m[1m[2m  0.57 kB[22m[1m[22m[2m │ gzip:   0.38 kB[22m[2m │ map:     2.07 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mnotifications-hQSDhaTc.js                     [39m[1m[2m  0.65 kB[22m[1m[22m[2m │ gzip:   0.38 kB[22m[2m │ map:     1.56 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mShiftIcon-B4bYu0bC.js                         [39m[1m[2m  0.68 kB[22m[1m[22m[2m │ gzip:   0.45 kB[22m[2m │ map:     0.91 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mswipe-back-DaL_DFkx.js                        [39m[1m[2m  0.76 kB[22m[1m[22m[2m │ gzip:   0.53 kB[22m[2m │ map:     3.77 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mclaims-Bi90ROsX.js                            [39m[1m[2m  0.77 kB[22m[1m[22m[2m │ gzip:   0.39 kB[22m[2m │ map:     2.35 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mformatters-CqBKREI3.js                        [39m[1m[2m  0.77 kB[22m[1m[22m[2m │ gzip:   0.50 kB[22m[2m │ map:     2.41 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mstatus-tap-57_PIsqJ.js                        [39m[1m[2m  0.79 kB[22m[1m[22m[2m │ gzip:   0.52 kB[22m[2m │ map:     2.16 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mTabButtons-B3waOC2D.js                        [39m[1m[2m  0.82 kB[22m[1m[22m[2m │ gzip:   0.53 kB[22m[2m │ map:     0.10 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mEmployeeCheckinItem-mXGBtxxB.js               [39m[1m[2m  0.84 kB[22m[1m[22m[2m │ gzip:   0.51 kB[22m[2m │ map:     1.07 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mCustomIonModal-rZ3sDY32.js                    [39m[1m[2m  0.91 kB[22m[1m[22m[2m │ gzip:   0.58 kB[22m[2m │ map:     1.49 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mListItem-BwFfP-X7.js                          [39m[1m[2m  0.95 kB[22m[1m[22m[2m │ gzip:   0.52 kB[22m[2m │ map:     1.16 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mSemicircleChart-e1yROMqA.js                   [39m[1m[2m  0.98 kB[22m[1m[22m[2m │ gzip:   0.56 kB[22m[2m │ map:     1.80 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mInvalidEmployee-cZxa9MZJ.js                   [39m[1m[2m  0.99 kB[22m[1m[22m[2m │ gzip:   0.63 kB[22m[2m │ map:     1.39 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mfocus-visible-supuXXMI.js                     [39m[1m[2m  1.05 kB[22m[1m[22m[2m │ gzip:   0.55 kB[22m[2m │ map:     3.57 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mQuickLinks-C6wcAjxB.js                        [39m[1m[2m  1.07 kB[22m[1m[22m[2m │ gzip:   0.63 kB[22m[2m │ map:     1.34 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mProfileInfoModal-C84R0oJz.js                  [39m[1m[2m  1.10 kB[22m[1m[22m[2m │ gzip:   0.62 kB[22m[2m │ map:     0.11 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mmd.transition-DQcybf-f.js                     [39m[1m[2m  1.12 kB[22m[1m[22m[2m │ gzip:   0.62 kB[22m[2m │ map:     3.66 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mEmployeeAdvanceBalance-C5OXLe29.js            [39m[1m[2m  1.37 kB[22m[1m[22m[2m │ gzip:   0.79 kB[22m[2m │ map:     1.40 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mSalarySlipItem-DL9t0rCD.js                    [39m[1m[2m  1.37 kB[22m[1m[22m[2m │ gzip:   0.75 kB[22m[2m │ map:     2.24 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mEmployeeAvatar-PnIJ5t15.js                    [39m[1m[2m  1.37 kB[22m[1m[22m[2m │ gzip:   0.73 kB[22m[2m │ map:     3.13 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mShiftAssignmentForm-Xb_wLY6b.js               [39m[1m[2m  1.44 kB[22m[1m[22m[2m │ gzip:   0.84 kB[22m[2m │ map:     3.37 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mExpenseItems-BM8W5Ct6.js                      [39m[1m[2m  1.45 kB[22m[1m[22m[2m │ gzip:   0.76 kB[22m[2m │ map:     2.02 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mAttendanceRequestItem-BiCwTDvZ.js             [39m[1m[2m  1.46 kB[22m[1m[22m[2m │ gzip:   0.81 kB[22m[2m │ map:     2.14 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mShiftAssignmentItem-DQQglVTO.js               [39m[1m[2m  1.47 kB[22m[1m[22m[2m │ gzip:   0.80 kB[22m[2m │ map:     2.10 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mSalaryDetailTable-B_le4pA_.js                 [39m[1m[2m  1.48 kB[22m[1m[22m[2m │ gzip:   0.79 kB[22m[2m │ map:     2.18 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mLeaveRequestItem-C8l4hjD7.js                  [39m[1m[2m  1.52 kB[22m[1m[22m[2m │ gzip:   0.82 kB[22m[2m │ map:     2.27 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mInsertLink-Co_Tv8y5.js                        [39m[1m[2m  1.52 kB[22m[1m[22m[2m │ gzip:   0.79 kB[22m[2m │ map:     3.34 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mShiftRequestItem-CHUEyDTs.js                  [39m[1m[2m  1.56 kB[22m[1m[22m[2m │ gzip:   0.85 kB[22m[2m │ map:     2.24 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mEmployeeCheckinList-y_sORlcx.js               [39m[1m[2m  1.59 kB[22m[1m[22m[2m │ gzip:   0.82 kB[22m[2m │ map:     1.27 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mattendance-CjGKFGCf.js                        [39m[1m[2m  1.61 kB[22m[1m[22m[2m │ gzip:   0.59 kB[22m[2m │ map:     5.36 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mBaseLayout-Doo8y-ql.js                        [39m[1m[2m  1.63 kB[22m[1m[22m[2m │ gzip:   0.86 kB[22m[2m │ map:     2.45 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mAttendanceRequestList-i84tMCtc.js             [39m[1m[2m  1.64 kB[22m[1m[22m[2m │ gzip:   0.83 kB[22m[2m │ map:     1.35 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mShiftAssignmentList--hQ_yiAz.js               [39m[1m[2m  1.65 kB[22m[1m[22m[2m │ gzip:   0.83 kB[22m[2m │ map:     1.36 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mLeaveBalance-0WMXtTGF.js                      [39m[1m[2m  1.68 kB[22m[1m[22m[2m │ gzip:   0.93 kB[22m[2m │ map:     2.41 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mForm-BzE0s1CR.js                              [39m[1m[2m  1.69 kB[22m[1m[22m[2m │ gzip:   0.93 kB[22m[2m │ map:     3.90 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mAttendanceRequestForm-dQVAzj3Q.js             [39m[1m[2m  1.69 kB[22m[1m[22m[2m │ gzip:   0.93 kB[22m[2m │ map:     4.78 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mCompensatoryLeaveRequestItem-hgBBqSCk.js      [39m[1m[2m  1.71 kB[22m[1m[22m[2m │ gzip:   0.91 kB[22m[2m │ map:     2.96 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mDashboard-YakCRgTj.js                         [39m[1m[2m  1.74 kB[22m[1m[22m[2m │ gzip:   0.90 kB[22m[2m │ map:     0.10 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mLink-vdcFz-b7.js                              [39m[1m[2m  1.74 kB[22m[1m[22m[2m │ gzip:   0.91 kB[22m[2m │ map:     4.89 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mCompensatoryLeaveRequestList-MOoXGmOx.js      [39m[1m[2m  1.79 kB[22m[1m[22m[2m │ gzip:   0.87 kB[22m[2m │ map:     1.61 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mShiftRequestForm-CSQG6iTW.js                  [39m[1m[2m  1.79 kB[22m[1m[22m[2m │ gzip:   0.98 kB[22m[2m │ map:     4.29 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mHome-DkfTaYhp.js                              [39m[1m[2m  1.85 kB[22m[1m[22m[2m │ gzip:   0.89 kB[22m[2m │ map:     2.73 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mEmployeeAdvanceItem-BQ5SOCuz.js               [39m[1m[2m  1.89 kB[22m[1m[22m[2m │ gzip:   0.97 kB[22m[2m │ map:     2.94 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mFormattedField-BTrx9k6V.js                    [39m[1m[2m  1.90 kB[22m[1m[22m[2m │ gzip:   1.02 kB[22m[2m │ map:     2.81 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mInsertImage-hOOfhJkb.js                       [39m[1m[2m  1.91 kB[22m[1m[22m[2m │ gzip:   1.02 kB[22m[2m │ map:     4.00 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mRequestPanel-DvoZk1kp.js                      [39m[1m[2m  1.91 kB[22m[1m[22m[2m │ gzip:   0.99 kB[22m[2m │ map:     4.33 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mEmployeeAdvanceIcon-BKxNyglq.js               [39m[1m[2m  1.95 kB[22m[1m[22m[2m │ gzip:   0.80 kB[22m[2m │ map:     2.54 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mindex9-CmbA--Ct.js                            [39m[1m[2m  1.95 kB[22m[1m[22m[2m │ gzip:   0.97 kB[22m[2m │ map:     9.21 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mList-D26kyv0N.js                              [39m[1m[2m  1.97 kB[22m[1m[22m[2m │ gzip:   0.94 kB[22m[2m │ map:     2.32 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mShiftRequestList-C_jvSOdY.js                  [39m[1m[2m  1.99 kB[22m[1m[22m[2m │ gzip:   0.93 kB[22m[2m │ map:     2.28 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mInsertVideo-DxuHl0l3.js                       [39m[1m[2m  2.05 kB[22m[1m[22m[2m │ gzip:   1.04 kB[22m[2m │ map:     4.68 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mList-CDpJUsSe.js                              [39m[1m[2m  2.09 kB[22m[1m[22m[2m │ gzip:   0.97 kB[22m[2m │ map:     2.68 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mDashboard-D2iNQaKL.js                         [39m[1m[2m  2.12 kB[22m[1m[22m[2m │ gzip:   1.06 kB[22m[2m │ map:     0.81 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mExpenseClaimItem-CbPTRVcK.js                  [39m[1m[2m  2.18 kB[22m[1m[22m[2m │ gzip:   1.06 kB[22m[2m │ map:     4.30 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mList-vtQRZbvo.js                              [39m[1m[2m  2.31 kB[22m[1m[22m[2m │ gzip:   1.00 kB[22m[2m │ map:     2.55 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mCompensatoryLeaveRequestForm-DMtDPTq4.js      [39m[1m[2m  2.32 kB[22m[1m[22m[2m │ gzip:   1.10 kB[22m[2m │ map:     4.37 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mExpenseAdvancesTable-CVHLEzYU.js              [39m[1m[2m  2.39 kB[22m[1m[22m[2m │ gzip:   1.13 kB[22m[2m │ map:     3.26 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mFontColor-91g370bL.js                         [39m[1m[2m  2.44 kB[22m[1m[22m[2m │ gzip:   1.04 kB[22m[2m │ map:     6.13 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mExpenseClaimSummary-Bdh2rnYf.js               [39m[1m[2m  2.48 kB[22m[1m[22m[2m │ gzip:   0.88 kB[22m[2m │ map:     3.63 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mRequestList-DkcCn0kv.js                       [39m[1m[2m  2.49 kB[22m[1m[22m[2m │ gzip:   1.34 kB[22m[2m │ map:     3.40 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mForgotPassword-JCwhUT8_.js                    [39m[1m[2m  2.63 kB[22m[1m[22m[2m │ gzip:   1.39 kB[22m[2m │ map:     5.02 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mAttendanceCalendar-Ce2vY1nF.js                [39m[1m[2m  2.70 kB[22m[1m[22m[2m │ gzip:   1.26 kB[22m[2m │ map:     5.51 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mFileUploaderView-CVon-vjW.js                  [39m[1m[2m  2.71 kB[22m[1m[22m[2m │ gzip:   1.34 kB[22m[2m │ map:     4.38 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mChangePassword-DwlMttrj.js                    [39m[1m[2m  2.73 kB[22m[1m[22m[2m │ gzip:   1.27 kB[22m[2m │ map:     5.14 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mHolidays-DicOIgQk.js                          [39m[1m[2m  2.78 kB[22m[1m[22m[2m │ gzip:   1.20 kB[22m[2m │ map:     4.28 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mDashboard-DqLTx2zw.js                         [39m[1m[2m  2.89 kB[22m[1m[22m[2m │ gzip:   1.25 kB[22m[2m │ map:     4.33 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mDashboard-CWCTYoX4.js                         [39m[1m[2m  2.99 kB[22m[1m[22m[2m │ gzip:   1.49 kB[22m[2m │ map:     5.82 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mListFiltersActionSheet-bG-Kse0R.js            [39m[1m[2m  3.01 kB[22m[1m[22m[2m │ gzip:   1.28 kB[22m[2m │ map:     4.90 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mDetail-ibEj2siQ.js                            [39m[1m[2m  3.29 kB[22m[1m[22m[2m │ gzip:   1.67 kB[22m[2m │ map:     6.81 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mAppSettings-B9yQMGCc.js                       [39m[1m[2m  3.39 kB[22m[1m[22m[2m │ gzip:   1.39 kB[22m[2m │ map:     7.12 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mNotifications-gN0tcLj_.js                     [39m[1m[2m  3.52 kB[22m[1m[22m[2m │ gzip:   1.66 kB[22m[2m │ map:     6.65 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mForm-OTrv3zRd.js                              [39m[1m[2m  4.34 kB[22m[1m[22m[2m │ gzip:   1.74 kB[22m[2m │ map:    14.05 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mCheckInPanel-DbuGXjk5.js                      [39m[1m[2m  4.99 kB[22m[1m[22m[2m │ gzip:   2.29 kB[22m[2m │ map:    10.02 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mFormField-BE3W-YmI.js                         [39m[1m[2m  5.01 kB[22m[1m[22m[2m │ gzip:   1.70 kB[22m[2m │ map:     8.40 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36minput-shims-Dc92j4B0.js                       [39m[1m[2m  5.19 kB[22m[1m[22m[2m │ gzip:   2.25 kB[22m[2m │ map:    31.96 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mProfile-B2ZX4tJ7.js                           [39m[1m[2m  5.75 kB[22m[1m[22m[2m │ gzip:   2.46 kB[22m[2m │ map:    12.06 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mExpensesTable-kmiYDS1X.js                     [39m[1m[2m  6.02 kB[22m[1m[22m[2m │ gzip:   2.50 kB[22m[2m │ map:    10.18 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mExpenseTaxesTable-CS9Z8mHx.js                 [39m[1m[2m  6.20 kB[22m[1m[22m[2m │ gzip:   2.59 kB[22m[2m │ map:    10.96 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mLogin-BoaPNr8-.js                             [39m[1m[2m  6.61 kB[22m[1m[22m[2m │ gzip:   2.88 kB[22m[2m │ map:     9.80 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mworkflow-CbWZeyx5.js                          [39m[1m[2m  6.71 kB[22m[1m[22m[2m │ gzip:   2.94 kB[22m[2m │ map:    15.99 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mListView-D5VhEkPO.js                          [39m[1m[2m  8.14 kB[22m[1m[22m[2m │ gzip:   3.59 kB[22m[2m │ map:    17.22 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mForm-3D9_U48t.js                              [39m[1m[2m  8.61 kB[22m[1m[22m[2m │ gzip:   2.98 kB[22m[2m │ map:    22.35 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mios.transition-Bde2cQKq.js                    [39m[1m[2m  9.55 kB[22m[1m[22m[2m │ gzip:   2.75 kB[22m[2m │ map:    37.43 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mFormView-CCXq395t.js                          [39m[1m[2m 17.07 kB[22m[1m[22m[2m │ gzip:   5.93 kB[22m[2m │ map:    38.86 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mrequestSummaryFields-BFzxmJdf.js              [39m[1m[2m 18.16 kB[22m[1m[22m[2m │ gzip:   5.45 kB[22m[2m │ map:    23.45 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mindex-DZ-bUhfe.js                             [39m[1m[2m466.30 kB[22m[1m[22m[2m │ gzip: 109.77 kB[22m[2m │ map: 1,669.68 kB[22m
+[2m../hrms/public/frontend/[22m[2massets/[22m[36mfrappe-ui-DCs81Cw-.js                         [39m[1m[33m931.27 kB[39m[22m[2m │ gzip: 298.58 kB[22m[2m │ map: 4,740.83 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 8.81s[39m
+
+[36mPWA v0.20.5[39m
+Building [35mpublic/sw.js[39m service worker ("[35mes[39m" format)...
+[36mvite v5.4.15 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 75 modules transformed.
+rendering chunks...
+computing gzip size...
+[2m../hrms/public/frontend/[22m[36msw.mjs  [39m[1m[2m99.48 kB[22m[1m[22m[2m │ gzip: 21.17 kB[22m[2m │ map: 464.54 kB[22m
+[32m✓ built in 271ms[39m
+
+[36mPWA v0.20.5[39m
+mode      [35minjectManifest[39m
+format:   [35mes[39m
+precache  [32m97 entries[39m [2m(1722.18 KiB)[22m
+files generated
+  [2m../hrms/public/frontend/sw.js[22m
+  [2m../hrms/public/frontend/sw.js.map[22m
+$ cp ../hrms/public/frontend/index.html ../hrms/www/hrms.html
+$ cd roster && yarn build
+$ vite build --base=/assets/hrms/roster/ && yarn copy-html-entry
+[36mvite v5.4.15 [32mbuilding for production...[36m[39m
+transforming...
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+Inter-DisplayRegular.woff2?v=3.19 referenced in Inter-DisplayRegular.woff2?v=3.19 didn't resolve at build time, it will remain unchanged to be resolved at runtime
+[32m✓[39m 518 modules transformed.
+rendering chunks...
+computing gzip size...
+[2m../hrms/public/roster/[22m[32mindex.html                                           [39m[1m[2m  0.62 kB[22m[1m[22m[2m │ gzip:   0.37 kB[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-Regular-trENmjXB.woff2                  [39m[1m[2m100.79 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-Thin-D3JiHKaG.woff2                     [39m[1m[2m101.16 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplayBlack-WeYNDCAX.woff2             [39m[1m[2m101.92 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplayThin-ChL4oFCg.woff2              [39m[1m[2m102.15 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-ExtraLight-CCj5KODw.woff2               [39m[1m[2m102.87 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-Light-dIA14uc3.woff2                    [39m[1m[2m103.27 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-Black-9EvaAvES.woff2                    [39m[1m[2m103.59 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-ExtraBold-Ce88byQn.woff2                [39m[1m[2m104.99 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-Bold-R0zHozHF.woff2                     [39m[1m[2m105.21 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-Medium-BN7iDkqy.woff2                   [39m[1m[2m105.22 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplayLight-w8lPQKnS.woff2             [39m[1m[2m105.34 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplayExtraBold-BXf2GJrG.woff2         [39m[1m[2m105.36 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplayMedium-DcjtbkcA.woff2            [39m[1m[2m105.38 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-SemiBold-CBUekF9E.woff2                 [39m[1m[2m105.40 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplaySemiBold-BBWLY5vL.woff2          [39m[1m[2m105.56 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplayBold-C-1EDGRh.woff2              [39m[1m[2m105.57 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplayExtraLight-D2Ja0abb.woff2        [39m[1m[2m105.87 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplayItalic-JNEE2o-3.woff2            [39m[1m[2m106.12 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-Italic-ClOttZep.woff2                   [39m[1m[2m106.55 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-ThinItalic-Dty9qLU6.woff2               [39m[1m[2m106.64 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplayBlackItalic-DFEmIFsd.woff2       [39m[1m[2m107.28 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplayThinItalic-Cxxw6hRb.woff2        [39m[1m[2m107.44 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-LightItalic-BcJQrN_r.woff2              [39m[1m[2m108.56 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-BlackItalic-I0v0TUo2.woff2              [39m[1m[2m108.59 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-ExtraLightItalic-BXS8QPqu.woff2         [39m[1m[2m109.00 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplayBoldItalic-CISmTavk.woff2        [39m[1m[2m110.20 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplaySemiBoldItalic-CNvBGF7e.woff2    [39m[1m[2m110.39 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplayMediumItalic-BBCoS5uP.woff2      [39m[1m[2m110.46 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-BoldItalic-D0-5Ex_3.woff2               [39m[1m[2m110.52 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-ExtraBoldItalic-Cgmm6Ie2.woff2          [39m[1m[2m110.52 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplayLightItalic-DBve3eI1.woff2       [39m[1m[2m110.56 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-SemiBoldItalic-J43nRLRr.woff2           [39m[1m[2m110.64 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplayExtraBoldItalic-Czv3KFD8.woff2   [39m[1m[2m110.82 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-MediumItalic-iRTrRc5x.woff2             [39m[1m[2m110.82 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-DisplayExtraLightItalic-DRwiM9T2.woff2  [39m[1m[2m111.11 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter.var-C9xDBOS3.woff2                      [39m[1m[2m264.24 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[32mInter-Italic.var-BGHziHgI.woff2               [39m[1m[2m297.27 kB[22m[1m[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[35mHome-9JR8wKkI.css                             [39m[1m[2m  0.42 kB[22m[1m[22m[2m │ gzip:   0.26 kB[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[35mindex-D6rG5lUy.css                            [39m[1m[2m 98.06 kB[22m[1m[22m[2m │ gzip:  15.72 kB[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[36mHome-5ubTJj3m.js                              [39m[1m[2m167.72 kB[22m[1m[22m[2m │ gzip:  54.55 kB[22m
+[2m../hrms/public/roster/[22m[2massets/[22m[36mindex-CpdlJXZk.js                             [39m[1m[33m610.75 kB[39m[22m[2m │ gzip: 199.59 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 4.92s[39m
+$ cp ../hrms/public/roster/index.html ../hrms/www/roster.html
+Done in 17.93s.
+[island] framework islands are unchanged since the last build, so reusing them
+Compiling translations for hrms
+MO file created at /home/runner/frappe-bench/sites/assets/locale/zh/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/ta/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/eo/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/hu/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/de/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/pt_BR/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/nb/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/th/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/sr/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/sv/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/af/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/my/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/sr_CS/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/hr/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/nl/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/sl/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/fr/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/da/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/cs/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/tr/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/id/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/vi/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/fi/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/ru/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/zh_TW/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/es/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/pl/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/bs/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/pt/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/fa/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/ar/LC_MESSAGES/hrms.mo
+MO file created at /home/runner/frappe-bench/sites/assets/locale/it/LC_MESSAGES/hrms.mo
+[island] building 5 island(s) for frappe [mode=production]
+[33mThe `envFile` option is deprecated, please use `envDir: false` instead.[39m
+[island] frappe.page.notifications: 245.2 kB raw / 89.9 kB gzip JS, 298.4 kB raw / 30.6 kB gzip CSS
+[island] frappe.page.profile: 228.9 kB raw / 83.3 kB gzip JS, 298.4 kB raw / 30.6 kB gzip CSS
+[island] frappe.page.search: 160.3 kB raw / 61.5 kB gzip JS, 298.4 kB raw / 30.6 kB gzip CSS
+[island] hrms.page.employee-profile: 491.1 kB raw / 158.4 kB gzip JS, 298.4 kB raw / 30.6 kB gzip CSS
+[island] hrms.page.organizational-chart: 374.8 kB raw / 126.4 kB gzip JS, 298.4 kB raw / 30.6 kB gzip CSS
+[island] cannot reach redis_cache to invalidate assets_json
+[island] frappe.page.notifications.island.js → /assets/frappe/dist/page-island/frappe.page.notifications.island.tZyzcT1a.js
+[island] frappe.page.notifications.island.css → /assets/frappe/dist/page-island/frappe.island._MT0Dlhc.css
+[island] frappe.page.profile.island.js → /assets/frappe/dist/page-island/frappe.page.profile.island.6MhCtXGw.js
+[island] frappe.page.profile.island.css → /assets/frappe/dist/page-island/frappe.island._MT0Dlhc.css
+[island] frappe.page.search.island.js → /assets/frappe/dist/page-island/frappe.page.search.island.CYNysZuR.js
+[island] frappe.page.search.island.css → /assets/frappe/dist/page-island/frappe.island._MT0Dlhc.css
+[island] hrms.page.employee-profile.island.js → /assets/frappe/dist/page-island/hrms.page.employee-profile.island.rZ6YlH7W.js
+[island] hrms.page.employee-profile.island.css → /assets/frappe/dist/page-island/frappe.island._MT0Dlhc.css
+[island] hrms.page.organizational-chart.island.js → /assets/frappe/dist/page-island/hrms.page.organizational-chart.island.CtqmlKzp.js
+[island] hrms.page.organizational-chart.island.css → /assets/frappe/dist/page-island/frappe.island._MT0Dlhc.css
+
+Building Studio Apps...
+Getting education
+$ git clone https://github.com/frappe/education.git --branch version-16 --depth 1 --origin upstream
+Cloning into 'education'...
+Ignoring dependencies of education. To install dependencies use --resolve-deps
+Installing education
+$ uv pip install --quiet -e /home/runner/frappe-bench/apps/education  --python /home/runner/frappe-bench/env/bin/python
+$ yarn install --check-files
+yarn install v1.22.22
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+[3/4] Linking dependencies...
+[4/4] Building fresh packages...
+success Saved lockfile.
+$ cd frontend && yarn install --check-files
+yarn install v1.22.22
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+warning Pattern ["strip-ansi@^6.0.1"] is trying to unpack in the same destination "/home/runner/.cache/yarn/v6/npm-strip-ansi-cjs-6.0.1-9e26c63d30f53443e9489495b2105d37b67a85d9-integrity/node_modules/strip-ansi-cjs" as pattern ["strip-ansi-cjs@npm:strip-ansi@^6.0.1"]. This could result in non-deterministic behavior, skipping.
+warning Pattern ["string-width@^4.1.0"] is trying to unpack in the same destination "/home/runner/.cache/yarn/v6/npm-string-width-cjs-4.2.3-269c7117d27b05ad2e536830a8ec895ef9c6d010-integrity/node_modules/string-width-cjs" as pattern ["string-width-cjs@npm:string-width@^4.2.0"]. This could result in non-deterministic behavior, skipping.
+warning Pattern ["strip-ansi@^6.0.0"] is trying to unpack in the same destination "/home/runner/.cache/yarn/v6/npm-strip-ansi-cjs-6.0.1-9e26c63d30f53443e9489495b2105d37b67a85d9-integrity/node_modules/strip-ansi-cjs" as pattern ["strip-ansi-cjs@npm:strip-ansi@^6.0.1"]. This could result in non-deterministic behavior, skipping.
+[3/4] Linking dependencies...
+warning "frappe-ui > @tiptap/extension-color@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-highlight@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-image@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-link@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-mention@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-placeholder@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-table@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-table-cell@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-table-header@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-table-row@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-text-align@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-text-style@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/extension-typography@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/suggestion@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/vue-3@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/vue-3 > @tiptap/extension-bubble-menu@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+warning "frappe-ui > @tiptap/vue-3 > @tiptap/extension-floating-menu@2.2.3" has unmet peer dependency "@tiptap/core@^2.0.0".
+[4/4] Building fresh packages...
+Done in 9.23s.
+Done in 9.46s.
+$ bench build --app education
+Linking /home/runner/frappe-bench/apps/frappe/frappe/public to ./assets/frappe  Linking /home/runner/frappe-bench/apps/frappe/node_modules to ./assets/frappe/node_modules                                                                                Linking /home/runner/frappe-bench/apps/erpnext/erpnext/public to ./assets/erpnext                                                                                Linking /home/runner/frappe-bench/apps/erpnext/node_modules to ./assets/erpnext/node_modules                                                                                Linking /home/runner/frappe-bench/apps/hrms/hrms/public to ./assets/hrms        Linking /home/runner/frappe-bench/apps/hrms/node_modules to ./assets/hrms/node_modules                                                                                Linking /home/runner/frappe-bench/apps/education/education/public to ./assets/education                                                                                Linking /home/runner/frappe-bench/apps/education/node_modules to ./assets/education/node_modules                                                                                ✔ Application Assets Linked                                            
+
+
+yarn run v1.22.22
+$ node esbuild --production --apps education --run-build-command
+File                                                        Size
+
+education/dist/js/
+└─ education.bundle.LK4D3TVF.js                             2.91 Kb
+
+ DONE  Total Build Time: 112.749ms
+
+ WARN  Cannot connect to redis_cache to update assets_json
+ WARN  Cannot connect to redis_cache to update assets_json
+ WARN  Cannot connect to redis_cache to update assets_json
+
+Running build command for education
+$ cd frontend && yarn build
+$ vite build --base=/assets/education/frontend/ && yarn copy-html-entry
+[36mvite v2.9.17 [32mbuilding for production...[36m[39m
+transforming...
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[32m✓[39m 1588 modules transformed.
+rendering chunks...
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Thin.918c5cbe.woff2                     [39m [2m99.03 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-ThinItalic.a3279f0a.woff2               [39m [2m104.98 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-ExtraLight.4c337585.woff2               [39m [2m103.48 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-ExtraLightItalic.7b39e865.woff2         [39m [2m109.43 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Light.87ed65f8.woff2                    [39m [2m103.16 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-LightItalic.5b94e337.woff2              [39m [2m109.34 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Italic.950174d1.woff2                   [39m [2m104.99 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Medium.a4e1e7e6.woff2                   [39m [2m104.22 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-MediumItalic.d4a7f5d9.woff2             [39m [2m109.87 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Regular.c342b1b7.woff2                  [39m [2m97.78 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-SemiBoldItalic.a4f92da5.woff2           [39m [2m109.91 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-SemiBold.af44b8a2.woff2                 [39m [2m104.72 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Bold.2efd8e3c.woff2                     [39m [2m104.88 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-ExtraBold.74e72c6b.woff2                [39m [2m105.03 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-BoldItalic.f528d863.woff2               [39m [2m109.94 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Black.bc2198e0.woff2                    [39m [2m102.07 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-ExtraBoldItalic.2abc7ab1.woff2          [39m [2m110.23 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-BlackItalic.1cb529a7.woff2              [39m [2m107.32 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter.var.d30c3bd0.woff2                      [39m [2m258.04 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Thin.914c3fab.woff2                     [39m [2m98.79 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Italic.var.d9f448e3.woff2               [39m [2m290.30 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-ThinItalic.382fab25.woff2               [39m [2m104.14 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Light.211445a8.woff2                    [39m [2m100.85 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-ExtraLight.25a4db7c.woff2               [39m [2m100.46 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-ExtraLightItalic.f0df46d0.woff2         [39m [2m106.45 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-LightItalic.9ea2db78.woff2              [39m [2m106.02 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Regular.edd1deaf.woff2                  [39m [2m98.43 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Medium.24fb6e39.woff2                   [39m [2m102.76 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Italic.dd31ea31.woff2                   [39m [2m104.05 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-SemiBold.51419407.woff2                 [39m [2m102.93 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-SemiBoldItalic.daa7095c.woff2           [39m [2m108.05 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-MediumItalic.a2db9bea.woff2             [39m [2m108.22 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-BoldItalic.dc0d4194.woff2               [39m [2m107.93 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-ExtraBold.8a72efb6.woff2                [39m [2m102.53 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Black.05e55dd7.woff2                    [39m [2m101.16 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-ExtraBoldItalic.38e71f7c.woff2          [39m [2m107.93 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Bold.1dc41a58.woff2                     [39m [2m102.74 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-BlackItalic.4ff7db4a.woff2              [39m [2m106.05 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplayExtraLight.32095132.woff2        [39m [2m103.39 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplayThinItalic.b70f1c61.woff2        [39m [2m104.92 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplayThin.b64c173b.woff2              [39m [2m99.76 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplayLight.e40a858d.woff2             [39m [2m102.88 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplayExtraLightItalic.8eeb78f4.woff2  [39m [2m108.51 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplayItalic.938db435.woff2            [39m [2m103.63 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplayMediumItalic.8968b5ab.woff2      [39m [2m107.88 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplayMedium.12a4a358.woff2            [39m [2m102.91 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplaySemiBold.856fcb49.woff2          [39m [2m103.09 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplayBoldItalic.fef00c57.woff2        [39m [2m107.62 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplaySemiBoldItalic.5e57e1d2.woff2    [39m [2m107.80 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplayBold.d9bf35ac.woff2              [39m [2m103.09 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplayExtraBoldItalic.e5a5984a.woff2   [39m [2m108.22 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplayExtraBold.b7cc680a.woff2         [39m [2m102.89 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplayBlack.b1d4e33d.woff2             [39m [2m99.53 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplayBlackItalic.d561e8dd.woff2       [39m [2m104.77 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-DisplayLightItalic.151e9a11.woff2       [39m [2m107.96 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Thin.2198e9fb.woff                      [39m [2m133.74 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-ExtraLight.1c06ef44.woff                [39m [2m138.54 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-ThinItalic.f53f21de.woff                [39m [2m141.03 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-ExtraLightItalic.0e5667b1.woff          [39m [2m145.20 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Light.319f53ba.woff                     [39m [2m138.21 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Italic.b0b21adf.woff                    [39m [2m139.40 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Medium.f500bbb9.woff                    [39m [2m139.49 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-LightItalic.289a60bc.woff               [39m [2m144.96 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-MediumItalic.d06751dd.woff              [39m [2m145.69 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Regular.b825f1bc.woff                   [39m [2m131.50 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-SemiBoldItalic.5ce565c8.woff            [39m [2m145.78 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-SemiBold.3041a990.woff                  [39m [2m139.89 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Bold.2b828bef.woff                      [39m [2m140.34 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-BoldItalic.8bc8e0ff.woff                [39m [2m145.92 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-Black.9c79713b.woff                     [39m [2m136.75 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-ExtraBoldItalic.b87f7d97.woff           [39m [2m145.70 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-BlackItalic.7ecbf9fa.woff               [39m [2m142.50 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32massets/Inter-ExtraBold.585b4ce1.woff                 [39m [2m140.19 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[32mindex.html                                           [39m [2m1.13 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[36massets/Students.ead32af1.js                          [39m [2m1.95 KiB / gzip: 1.02 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[36massets/Schedule.530861de.js                          [39m [2m1.04 KiB / gzip: 0.60 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[36massets/MissingData.c17b8390.js                       [39m [2m0.31 KiB / gzip: 0.25 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[36massets/Calendar.b707fff8.js                          [39m [2m5.71 KiB / gzip: 2.04 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[36massets/index.fac26fd2.js                             [39m [2m21.41 KiB / gzip: 8.40 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[36massets/index.05af4965.js                             [39m [2m1.19 KiB / gzip: 0.68 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[36massets/Grades.f4998d80.js                            [39m [2m1.64 KiB / gzip: 0.86 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[36massets/Fees.513b095a.js                              [39m [2m6.93 KiB / gzip: 2.70 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[36massets/Attendance.416667ef.js                        [39m [2m12.18 KiB / gzip: 5.09 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[36massets/InsertLink.c11b2b47.js                        [39m [2m1.40 KiB / gzip: 0.72 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[36massets/InsertImage.d1aadceb.js                       [39m [2m1.73 KiB / gzip: 0.93 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[36massets/InsertVideo.897982c2.js                       [39m [2m1.89 KiB / gzip: 0.96 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[35massets/frappe-ui.005832b0.css                        [39m [2m1.69 KiB / gzip: 0.84 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[35massets/index.1c5e72f7.css                            [39m [2m80.36 KiB / gzip: 11.33 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[36massets/FontColor.b971ff8e.js                         [39m [2m2.30 KiB / gzip: 0.97 KiB[22m
+[90m[37m[2m../education/public/frontend/[22m[90m[39m[36massets/frappe-ui.f6936d40.js                         [39m [33m785.70 KiB / gzip: 245.24 KiB[39m
+[33m
+(!) Some chunks are larger than 500 KiB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/guide/en/#outputmanualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+$ cp ../education/public/frontend/index.html ../education/www/edu-portal.html
+Done in 7.06s.
+[island] framework islands are unchanged since the last build, so reusing them
+Compiling translations for education
+[island] page islands are unchanged since the last build, so reusing them
+
+Building Studio Apps...
+Getting SchoolOS
+$ git clone /home/runner/work/SchoolOS/SchoolOS --branch main --depth 1 --origin upstream
+Cloning into 'SchoolOS'...
+warning: --depth is ignored in local clones; use file:// instead.
+Ignoring dependencies of /home/runner/work/SchoolOS/SchoolOS. To install dependencies use --resolve-deps
+Installing schoolos
+$ uv pip install --quiet -e /home/runner/frappe-bench/apps/schoolos  --python /home/runner/frappe-bench/env/bin/python
+$ bench build --app schoolos
+Linking /home/runner/frappe-bench/apps/frappe/frappe/public to ./assets/frappe  Linking /home/runner/frappe-bench/apps/frappe/node_modules to ./assets/frappe/node_modules                                                                                Linking /home/runner/frappe-bench/apps/schoolos/schoolos/public to ./assets/schoolos                                                                                Linking /home/runner/frappe-bench/apps/erpnext/erpnext/public to ./assets/erpnext                                                                                Linking /home/runner/frappe-bench/apps/erpnext/node_modules to ./assets/erpnext/node_modules                                                                                Linking /home/runner/frappe-bench/apps/hrms/hrms/public to ./assets/hrms        Linking /home/runner/frappe-bench/apps/hrms/node_modules to ./assets/hrms/node_modules                                                                                Linking /home/runner/frappe-bench/apps/education/education/public to ./assets/education                                                                                Linking /home/runner/frappe-bench/apps/education/node_modules to ./assets/education/node_modules                                                                                ✔ Application Assets Linked                                            
+
+
+yarn run v1.22.22
+$ node esbuild --production --apps schoolos --run-build-command
+File                                                        Size
+
+ DONE  Total Build Time: 104.919ms
+
+ WARN  Cannot connect to redis_cache to update assets_json
+ WARN  Cannot connect to redis_cache to update assets_json
+ WARN  Cannot connect to redis_cache to update assets_json
+Done in 0.69s.
+[island] framework islands are unchanged since the last build, so reusing them
+Compiling translations for schoolos
+[island] page islands are unchanged since the last build, so reusing them
+
+Building Studio Apps...
+$ uv pip install --quiet coverage~=7.10.0 Faker~=18.10.1 pyngrok~=7.5.0 unittest-xml-reporting~=3.2.0 watchdog~=6.0.0 hypothesis~=6.77.0 responses==0.23.1 freezegun~=1.5.5 spdx-tools~=0.8.5  --python /home/runner/frappe-bench/env/bin/python
